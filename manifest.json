@@ -1,0 +1,16 @@
+{
+  "name": "Nado Libya Management v5.0",
+  "short_name": "Nado Libya",
+  "description": "منظومة نادو ليبيا للإدارة الاحترافية",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00d4ff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135706.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

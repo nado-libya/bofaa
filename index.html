@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nado Libya | منظومة الإدارة الاحترافية v5.0</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00d4ff">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar no-print">
+        <div class="logo-area">
+            <h1 class="logo-text">NADO</h1>
+            <span class="logo-sub">LIBYA</span>
+        </div>
+        <nav>
+            <button class="nav-link active" onclick="openTab('home')">لوحة التحكم 🏠</button>
+            <button class="nav-link" onclick="openTab('employees')">الموظفين 👤</button>
+            <button class="nav-link" onclick="openTab('expenses')">المصروفات 💸</button>
+            <button class="nav-link" onclick="openTab('reports')">التقارير والطباعة 📄</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section id="home" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>صافي الرواتب (هذا الشهر) 💰</h3>
+                    <p id="total-salaries-view">0.00 د.ل</p>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي المصروفات 📉</h3>
+                    <p id="total-expenses-view">0.00 د.ل</p>
+                </div>
+            </div>
+            <div class="hero-card mt-20">
+                <h2>أهلاً بك في Nado Libya 🌟</h2>
+                <p>نظام الإدارة المالية الشامل - النسخة v5.0</p>
+            </div>
+        </section>
+
+        <section id="employees" class="tab-content">
+            <div class="glass-card">
+                <h3>إضافة موظف جديد 👤</h3>
+                <div class="form-grid">
+                    <input type="text" id="empName" placeholder="الاسم الرباعي">
+                    <input type="text" id="empJob" placeholder="المسمى الوظيفي">
+                    <input type="number" id="empSalary" placeholder="الراتب الأساسي" oninput="autoCalcRate()">
+                    <input type="number" id="hRate" placeholder="قيمة الساعة">
+                </div>
+                <button class="btn-primary mt-10" onclick="saveEmployee()">حفظ البيانات ✅</button>
+            </div>
+            <div class="glass-card mt-20">
+                <h3>تسجيل غياب / خصم 📉</h3>
+                <div class="form-grid">
+                    <select id="empSelectAction"></select>
+                    <input type="date" id="actDate">
+                    <input type="text" id="actReason" placeholder="السبب">
+                    <input type="number" id="actAmount" placeholder="القيمة المخصومة">
+                </div>
+                <button class="btn-warn mt-10" onclick="saveActionLog()">تسجيل الخصم 📝</button>
+            </div>
+        </section>
+
+        <section id="expenses" class="tab-content">
+            <div class="glass-card">
+                <h3>إضافة مصروف جديد 💸</h3>
+                <div class="form-grid">
+                    <input type="text" id="expItem" placeholder="بيان المشتريات">
+                    <input type="number" id="expPrice" placeholder="القيمة">
+                    <input type="date" id="expDate">
+                </div>
+                <button class="btn-primary mt-10" onclick="saveExpense()">إضافة المصروف ✅</button>
+            </div>
+            <div class="glass-card mt-20">
+                <h3>سجل المصروفات 📋</h3>
+                <div id="expense-table-container"></div>
+            </div>
+        </section>
+
+        <section id="reports" class="tab-content">
+            <div class="glass-card no-print">
+                <h3>إعدادات التقرير الرسمي 📄</h3>
+                <div class="report-settings-grid">
+                    <div class="setting-item">
+                        <label>شعار الشركة:</label>
+                        <input type="file" id="logoInput" accept="image/*" onchange="handleLogoUpload(event)">
+                    </div>
+                    <div class="setting-item">
+                        <label>اسم الفرع:</label>
+                        <input type="text" id="branchName" placeholder="مثلاً: فرع طرابلس" oninput="updateStats()">
+                    </div>
+                    <div class="setting-item">
+                        <label>ثيم التقرير:</label>
+                        <select id="themeSelect">
+                            <option value="classic">رسمي كلاسيكي (أبيض وأسود)</option>
+                            <option value="modern">مودرن احترافي (أزرق)</option>
+                            <option value="elegant">فاخر ملكي (ذهبي)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="report-controls mt-20">
+                    <input type="month" id="reportMonthSelect">
+                    <button class="btn-outline" onclick="genFullEmpReport()">تقرير الرواتب العام</button>
+                    <button class="btn-outline" onclick="genFullExpReport()">تقرير المصروفات</button>
+                    <select id="empSelectReport" style="width: auto;"></select>
+                    <button class="btn-outline" onclick="genIndividualReport()">كشف موظف</button>
+                </div>
+                
+                <div class="print-actions mt-20">
+                    <button class="btn-success" onclick="printToPDF()">تحميل PDF 📥</button>
+                    <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="window.print()">طباعة 🖨️</button>
+                </div>
+            </div>
+
+            <div id="report-paper" class="report-sheet"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // تسجيل الـ Service Worker للعمل أوفلاين
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(reg => console.log('PWA Ready'));
+            });
+        }
+    </script>
+</body>
+</html>
